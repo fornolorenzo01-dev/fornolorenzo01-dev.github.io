@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LF Softwares — Native macOS &amp; Local AI Engineering</title>
-  <meta name="description" content="LF Softwares builds ultra-fast, privacy-first native macOS utilities and local AI tools: MacMonitor 2.0, CryoIDE v2.0.0, and TokenLedger." />
+  <meta name="description" content="LF Softwares builds privacy-first native macOS utilities and local AI tools: MacMonitor 2.0, CryoIDE v2.0.0, TokenLedger, DocSieve Async, OpsFlow MCP &amp; n8n Kit, TableSnap, and RuleGuard." />
   <style>
     :root {
       --bg: #000000;
@@ -17,6 +17,7 @@
       --accent-glow: rgba(41, 151, 255, 0.32);
       --mint: #30d158;
       --indigo: #5e5ce6;
+      --amber: #ff9f0a;
       --radius: 24px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -144,7 +145,7 @@
     .hero p {
       font-size: clamp(1.05rem, 2vw, 1.32rem);
       color: var(--muted);
-      max-width: 680px;
+      max-width: 690px;
       margin: 0 auto 36px;
       font-weight: 400;
     }
@@ -202,7 +203,7 @@
       font-weight: 700;
       margin-bottom: 12px;
     }
-    .sec-head p { color: var(--muted); font-size: 1.08rem; max-width: 600px; margin: 0 auto; }
+    .sec-head p { color: var(--muted); font-size: 1.08rem; max-width: 640px; margin: 0 auto; }
 
     /* Bento Showcase */
     .bento {
@@ -215,8 +216,9 @@
       background: var(--card);
       border: 1px solid var(--card-border);
       border-radius: var(--radius);
-      padding: 34px;
+      padding: 30px;
       backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -225,51 +227,103 @@
     .bento-card:hover { transform: translateY(-4px); border-color: rgba(255, 255, 255, 0.22); }
     .span-6 { grid-column: span 6; }
     .span-12 { grid-column: span 12; }
-    @media (max-width: 820px) {
+    .split-12 {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    @media (max-width: 860px) {
       .span-6, .span-12 { grid-column: span 12; }
+      .split-12 { grid-template-columns: 1fr; }
       .nav-links a.hide-sm { display: none; }
     }
     .pill {
       display: inline-block;
       width: fit-content;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 600;
       padding: 4px 11px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.08);
       color: #d2d2d7;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
-    .bento-card h3 { font-size: 1.75rem; letter-spacing: -0.025em; margin-bottom: 10px; }
-    .bento-card p { color: var(--muted); font-size: 0.98rem; margin-bottom: 20px; }
-    .feat-list { list-style: none; margin-bottom: 26px; }
-    .feat-list li {
-      padding: 6px 0 6px 20px;
-      position: relative;
-      color: #d2d2d7;
-      font-size: 0.92rem;
+    .bento-card h3 { font-size: 1.68rem; letter-spacing: -0.025em; margin-bottom: 8px; }
+    .card-desc { color: var(--muted); font-size: 0.96rem; margin-bottom: 18px; }
+
+    /* Inline SVG Mockup Container */
+    .svg-frame {
+      width: 100%;
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(16, 19, 28, 0.95), rgba(9, 11, 16, 0.98));
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 12px;
+      margin-bottom: 20px;
+      overflow: hidden;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
     }
-    .feat-list li::before {
-      content: "✓";
-      position: absolute;
-      left: 0;
-      color: var(--mint);
+    .svg-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Step-by-step workflow */
+    .steps {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .step-item {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 12px;
+      align-items: start;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: rgba(41, 151, 255, 0.16);
+      border: 1px solid rgba(41, 151, 255, 0.35);
+      color: var(--accent);
+      font-size: 0.74rem;
       font-weight: 700;
+      display: grid;
+      place-items: center;
+      font-variant-numeric: tabular-nums;
     }
+    .step-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+    .step-body {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.42;
+    }
+
     .tier-row {
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
-      padding-top: 18px;
+      padding-top: 16px;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
       align-items: center;
       justify-content: space-between;
     }
     .tier-actions { display: flex; gap: 10px; flex-wrap: wrap; }
     .buy-btn {
-      padding: 10px 18px;
+      padding: 10px 17px;
       border-radius: 999px;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       font-weight: 600;
       text-decoration: none;
       background: #fff;
@@ -444,11 +498,11 @@
       </div>
       <h1 data-i18n="hero_title">Software engineered to run at full speed. Without the cloud.</h1>
       <p data-i18n="hero_sub">
-        LF Softwares builds lightweight Swift 6 utilities and air-gapped local AI tools for Apple Silicon and Intel Macs. Buy once, own forever, keep your data on your machine.
+        LF Softwares builds lightweight Swift 6 utilities, air-gapped local AI tools, and zero-dependency automation kits. Keep your telemetry, documents, and code strictly on your machine.
       </p>
       <div class="hero-cta">
-        <a href="#products" class="btn btn-primary" data-i18n="cta_explore">Explore Products</a>
-        <a href="https://github.com/fornolorenzo01-dev" class="btn btn-secondary" target="_blank" rel="noopener">GitHub</a>
+        <a href="#products" class="btn btn-primary" data-i18n="cta_explore">Explore 7 Products</a>
+        <a href="mailto:lfsoftwares.dev@gmail.com?subject=LF%20Softwares%20Beta%20Program" class="btn btn-secondary" data-i18n="cta_beta">Join Free Beta</a>
       </div>
 
       <div class="telemetry-strip" aria-label="Live Hardware Telemetry Preview">
@@ -476,67 +530,423 @@
     </section>
 
     <div class="sec-head reveal" id="products">
-      <h2 data-i18n="sec_title">Three tools. One local-first philosophy.</h2>
-      <p data-i18n="sec_sub">Instant digital delivery, perpetual licenses, and zero recurring cloud lock-in.</p>
+      <h2 data-i18n="sec_title">Seven tools. One local-first philosophy.</h2>
+      <p data-i18n="sec_sub">Built in Swift 6 and Python standard library. Request free beta builds or join the Pro waitlist with zero cloud lock-in.</p>
     </div>
 
     <section class="bento">
-      <!-- MacMonitor 2.0 -->
+      <!-- 1. MacMonitor 2.0 -->
       <article class="bento-card span-6 reveal">
         <div>
-          <span class="pill">macOS 14+ · Universal Binary</span>
+          <span class="pill">macOS 14+ · Swift 6 Universal Binary</span>
           <h3>MacMonitor 2.0</h3>
-          <p data-i18n="mm_desc">Native SwiftUI Liquid Glass menu bar &amp; desktop widget. Track P/E CPU cores, Metal GPU, memory pressure, real hardware temperatures, and local AI workloads in real time.</p>
-          <ul class="feat-list">
-            <li data-i18n="mm_f1">Zero Electron bloat — 100% native Swift 6</li>
-            <li data-i18n="mm_f2">24h thermal spike history &amp; Smart Cleaner</li>
-            <li data-i18n="mm_f3">7-day full Pro trial + free Menu Bar mode</li>
-          </ul>
+          <p class="card-desc" data-i18n="mm_desc">Native SwiftUI Liquid Glass menu bar &amp; desktop widget. Track P/E CPU cores, Metal GPU, memory pressure, real hardware temperatures, and local AI workloads in real time.</p>
+
+          <div class="svg-frame" aria-hidden="true">
+            <svg viewBox="0 0 460 156" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="6" y="6" width="448" height="24" rx="8" fill="#181c28" stroke="rgba(255,255,255,0.1)"/>
+              <circle cx="22" cy="18" r="4" fill="#30d158"/>
+              <text x="34" y="21" fill="#f5f5f7" font-size="10" font-weight="600" font-family="-apple-system,sans-serif">MacMonitor 2.0</text>
+              <text x="275" y="21" fill="#2997ff" font-size="9.5" font-weight="600" font-family="monospace">CPU 28% · GPU 41% · 52°C</text>
+              <rect x="6" y="38" width="218" height="112" rx="14" fill="#121622" stroke="rgba(255,255,255,0.09)"/>
+              <text x="20" y="58" fill="#86868b" font-size="9" font-family="-apple-system,sans-serif">P-CORES / E-CORES</text>
+              <rect x="20" y="68" width="190" height="8" rx="4" fill="rgba(255,255,255,0.07)"/>
+              <rect x="20" y="68" width="124" height="8" rx="4" fill="#2997ff"/>
+              <rect x="20" y="84" width="190" height="8" rx="4" fill="rgba(255,255,255,0.07)"/>
+              <rect x="20" y="84" width="72" height="8" rx="4" fill="#30d158"/>
+              <text x="20" y="114" fill="#86868b" font-size="9" font-family="-apple-system,sans-serif">METAL GPU &amp; MEMORY</text>
+              <text x="20" y="135" fill="#f5f5f7" font-size="16" font-weight="700" font-family="-apple-system,sans-serif">14.2 / 24 GB</text>
+              <rect x="236" y="38" width="218" height="112" rx="14" fill="#121622" stroke="rgba(255,255,255,0.09)"/>
+              <text x="250" y="58" fill="#86868b" font-size="9" font-family="-apple-system,sans-serif">24H THERMAL SPIKES</text>
+              <path d="M250 124 L280 112 L310 118 L340 90 L370 98 L400 78 L440 88" stroke="#2997ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="400" cy="78" r="4" fill="#ff9f0a"/>
+              <text x="250" y="140" fill="#30d158" font-size="10" font-weight="600" font-family="monospace">Smart Cleaner: 3.4 GB ready</text>
+            </svg>
+          </div>
+
+          <div class="steps">
+            <div class="step-item">
+              <span class="step-num">01</span>
+              <div>
+                <div class="step-title" data-i18n="mm_s1_t">Install in the Menu Bar</div>
+                <div class="step-body" data-i18n="mm_s1_b">Drop the Universal .dmg into Applications—zero Electron, zero background daemons.</div>
+              </div>
+            </div>
+            <div class="step-item">
+              <span class="step-num">02</span>
+              <div>
+                <div class="step-title" data-i18n="mm_s2_t">Read Live SoC Telemetry</div>
+                <div class="step-body" data-i18n="mm_s2_b">Inspect P/E cores, Metal GPU load, SSD wear, and 24h thermal spikes directly from IOKit.</div>
+              </div>
+            </div>
+            <div class="step-item">
+              <span class="step-num">03</span>
+              <div>
+                <div class="step-title" data-i18n="mm_s3_t">Reclaim RAM &amp; Disk Safely</div>
+                <div class="step-body" data-i18n="mm_s3_b">Trigger Smart Cleaner for Xcode/cache bloat and avoid thermal throttling during local AI runs.</div>
+              </div>
+            </div>
+          </div>
         </div>
         <div class="tier-row">
           <div class="tier-actions">
-            <a class="buy-btn" href="mailto:lfsoftwares.dev@gmail.com?subject=MacMonitor%202.0%20Beta%20Download">Request Free Beta (.dmg)</a>
-            <a class="buy-btn outline" href="mailto:lfsoftwares.dev@gmail.com?subject=MacMonitor%202.0%20Pro%20Waitlist">Join Pro Waitlist (€9 / €15)</a>
+            <a class="buy-btn" href="mailto:lfsoftwares.dev@gmail.com?subject=MacMonitor%202.0%20Beta%20Download" data-i18n="btn_beta">Request Free Beta</a>
+            <a class="buy-btn outline" href="mailto:lfsoftwares.dev@gmail.com?subject=MacMonitor%202.0%20Pro%20Waitlist" data-i18n="mm_waitlist">Join Pro Waitlist (€9 / €15)</a>
           </div>
         </div>
       </article>
 
-      <!-- CryoIDE v2.0.0 -->
+      <!-- 2. CryoIDE v2.0.0 -->
       <article class="bento-card span-6 reveal">
         <div>
-          <span class="pill">Air-Gapped AI IDE · Apple Metal</span>
+          <span class="pill">Air-Gapped AI IDE · Apple Metal + LiteRT-LM</span>
           <h3>CryoIDE v2.0.0</h3>
-          <p data-i18n="ci_desc">Sub-zero thermal-aware local AI IDE powered by LiteRT-LM (Gemma 4), 3-Persona Mixture of Agents (MoA), WireGuard X25519 Mesh, and iPhone/iPad WebGPU PWA.</p>
-          <ul class="feat-list">
-            <li data-i18n="ci_f1">Live Thermal Guard &amp; 90s idle GPU auto-unload</li>
-            <li data-i18n="ci_f2">Zero-Trust Localhost auth &amp; workspace sandbox</li>
-            <li data-i18n="ci_f3">Offline Ed25519 license keys (100% air-gapped)</li>
-          </ul>
+          <p class="card-desc" data-i18n="ci_desc">Sub-zero thermal-aware local AI IDE powered by LiteRT-LM (Gemma 4), 3-Persona Mixture of Agents (MoA), WireGuard X25519 Mesh, and iPhone/iPad WebGPU PWA.</p>
+
+          <div class="svg-frame" aria-hidden="true">
+            <svg viewBox="0 0 460 156" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="6" y="6" width="448" height="144" rx="14" fill="#10131d" stroke="rgba(255,255,255,0.09)"/>
+              <circle cx="24" cy="22" r="4" fill="#ff5f56"/>
+              <circle cx="38" cy="22" r="4" fill="#ffbd2e"/>
+              <circle cx="52" cy="22" r="4" fill="#27c93f"/>
+              <text x="72" y="25" fill="#86868b" font-size="9.5" font-family="monospace">CryoIDE · Gemma-4 Metal · 54°C Guard</text>
+              <rect x="20" y="42" width="128" height="32" rx="8" fill="rgba(41,151,255,0.14)" stroke="rgba(41,151,255,0.4)"/>
+              <text x="32" y="61" fill="#f5f5f7" font-size="10" font-weight="600" font-family="-apple-system,sans-serif">1. Architect</text>
+              <path d="M148 58 H166" stroke="#2997ff" stroke-width="2"/>
+              <rect x="166" y="42" width="128" height="32" rx="8" fill="rgba(94,92,230,0.18)" stroke="rgba(94,92,230,0.45)"/>
+              <text x="182" y="61" fill="#f5f5f7" font-size="10" font-weight="600" font-family="-apple-system,sans-serif">2. Coder</text>
+              <path d="M294 58 H312" stroke="#5e5ce6" stroke-width="2"/>
+              <rect x="312" y="42" width="128" height="32" rx="8" fill="rgba(48,209,88,0.14)" stroke="rgba(48,209,88,0.4)"/>
+              <text x="326" y="61" fill="#f5f5f7" font-size="10" font-weight="600" font-family="-apple-system,sans-serif">3. Reviewer</text>
+              <rect x="20" y="88" width="420" height="48" rx="10" fill="#171b28" stroke="rgba(255,255,255,0.07)"/>
+              <text x="34" y="108" fill="#30d158" font-size="9.5" font-family="monospace">✓ Sandbox verified · 90s idle GPU auto-unload active</text>
+              <text x="34" y="124" fill="#86868b" font-size="9.5" font-family="monospace">WireGuard X25519 Mesh &lt;-&gt; iPad WebGPU PWA · Ed25519 Offline Key</text>
+            </svg>
+          </div>
+
+          <div class="steps">
+            <div class="step-item">
+              <span class="step-num">01</span>
+              <div>
+                <div class="step-title" data-i18n="ci_s1_t">Open Any Local Repo Air-Gapped</div>
+                <div class="step-body" data-i18n="ci_s1_b">Load Gemma 4 directly on Apple Metal with Zero-Trust Localhost auth and workspace sandboxing.</div>
+              </div>
+            </div>
+            <div class="step-item">
+              <span class="step-num">02</span>
+              <div>
+                <div class="step-title" data-i18n="ci_s2_t">Run 3-Persona MoA Synthesis</div>
+                <div class="step-body" data-i18n="ci_s2_b">Architect, Coder, and Reviewer iterate locally while Thermal Guard throttles or unloads idle GPU after 90s.</div>
+              </div>
+            </div>
+            <div class="step-item">
+              <span class="step-num">03</span>
+              <div>
+                <div class="step-title" data-i18n="ci_s3_t">Code Anywhere via Encrypted Mesh</div>
+                <div class="step-body" data-i18n="ci_s3_b">Connect your iPhone/iPad WebGPU PWA over WireGuard X25519 with zero cloud API bills.</div>
+              </div>
+            </div>
+          </div>
         </div>
         <div class="tier-row">
           <div class="tier-actions">
-            <a class="buy-btn" href="mailto:lfsoftwares.dev@gmail.com?subject=CryoIDE%20v2.0.0%20Beta%20Access">Request Free Beta (.dmg)</a>
-            <a class="buy-btn outline" href="mailto:lfsoftwares.dev@gmail.com?subject=CryoIDE%20Pro%20Waitlist">Join Pro Waitlist (€29 / €79)</a>
+            <a class="buy-btn" href="mailto:lfsoftwares.dev@gmail.com?subject=CryoIDE%20v2.0.0%20Beta%20Access" data-i18n="btn_beta">Request Free Beta</a>
+            <a class="buy-btn outline" href="mailto:lfsoftwares.dev@gmail.com?subject=CryoIDE%20Pro%20Waitlist" data-i18n="ci_waitlist">Join Pro Waitlist (€29 / €79)</a>
           </div>
         </div>
       </article>
 
-      <!-- TokenLedger -->
-      <article class="bento-card span-12 reveal">
+      <!-- 3. TokenLedger -->
+      <article class="bento-card span-6 reveal">
         <div>
-          <span class="pill">Public Beta · Swift 6 + MCP Server</span>
+          <span class="pill">Swift 6 Menu Bar + stdio MCP · SQLite</span>
           <h3>TokenLedger</h3>
-          <p data-i18n="tl_desc">Local-first macOS Menu Bar app and stdio MCP server that audits token consumption, cache hits, cloud API spend, and local Ollama savings inside a private SQLite ledger.</p>
-          <ul class="feat-list">
-            <li data-i18n="tl_f1">Read-only Claude Code &amp; Ollama log watchers</li>
-            <li data-i18n="tl_f2">BudgetGuard alerts for runaway agentic loops</li>
-            <li data-i18n="tl_f3">One-click CSV &amp; JSON export for expense reports</li>
-          </ul>
+          <p class="card-desc" data-i18n="tl_desc">Local-first macOS Menu Bar app and stdio MCP server that audits token consumption, cache hits, cloud API spend, and local Ollama savings inside a private SQLite ledger.</p>
+
+          <div class="svg-frame" aria-hidden="true">
+            <svg viewBox="0 0 460 156" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="6" y="6" width="448" height="144" rx="14" fill="#10131d" stroke="rgba(255,255,255,0.09)"/>
+              <text x="22" y="30" fill="#86868b" font-size="9.5" font-family="-apple-system,sans-serif">LOCAL SQLITE LEDGER · BUDGETGUARD</text>
+              <text x="342" y="30" fill="#30d158" font-size="9.5" font-weight="600" font-family="monospace">MCP: STDIO ON</text>
+              <rect x="22" y="44" width="200" height="44" rx="10" fill="#171c28" stroke="rgba(255,255,255,0.07)"/>
+              <text x="34" y="62" fill="#86868b" font-size="8.5" font-family="-apple-system,sans-serif">CLOUD API SPEND</text>
+              <text x="34" y="79" fill="#f5f5f7" font-size="14" font-weight="700" font-family="monospace">$18.40 / mo</text>
+              <rect x="238" y="44" width="200" height="44" rx="10" fill="rgba(48,209,88,0.09)" stroke="rgba(48,209,88,0.3)"/>
+              <text x="250" y="62" fill="#86868b" font-size="8.5" font-family="-apple-system,sans-serif">OLLAMA LOCAL SAVINGS</text>
+              <text x="250" y="79" fill="#30d158" font-size="14" font-weight="700" font-family="monospace">+$148.20 saved</text>
+              <rect x="22" y="100" width="416" height="36" rx="9" fill="rgba(255,159,10,0.1)" stroke="rgba(255,159,10,0.35)"/>
+              <text x="34" y="122" fill="#ff9f0a" font-size="9.5" font-weight="600" font-family="monospace">! BudgetGuard: Agent loop spike detected (+42k tokens) · CSV/JSON ready</text>
+            </svg>
+          </div>
+
+          <div class="steps">
+            <div class="step-item">
+              <span class="step-num">01</span>
+              <div>
+                <div class="step-title" data-i18n="tl_s1_t">Attach Read-Only Log Watchers</div>
+                <div class="step-body" data-i18n="tl_s1_b">Index Claude Code and local Ollama sessions automatically without proxying or intercepting secrets.</div>
+              </div>
+            </div>
+            <div class="step-item">
+              <span class="step-num">02</span>
+              <div>
+                <div class="step-title" data-i18n="tl_s2_t">Enforce BudgetGuard Alerts</div>
+                <div class="step-body" data-i18n="tl_s2_b">Catch runaway agentic loops and cache misses in real time from your Menu Bar or via MCP tools.</div>
+              </div>
+            </div>
+            <div class="step-item">
+              <span class="step-num">03</span>
+              <div>
+                <div class="step-title" data-i18n="tl_s3_t">Export Clean Expense Reports</div>
+                <div class="step-body" data-i18n="tl_s3_b">Generate one-click CSV &amp; JSON audits showing exact cloud spend vs. local inference savings.</div>
+              </div>
+            </div>
+          </div>
         </div>
         <div class="tier-row">
-          <span style="color: var(--muted); font-size: 0.9rem;" data-i18n="tl_price">Free Public Beta · Waitlist Open</span>
           <div class="tier-actions">
-            <a class="buy-btn outline" href="mailto:lfsoftwares.dev@gmail.com?subject=TokenLedger%20Beta%20Access" data-i18n="tl_cta">Request Beta Access</a>
+            <a class="buy-btn" href="mailto:lfsoftwares.dev@gmail.com?subject=TokenLedger%20Free%20Beta" data-i18n="btn_beta">Request Free Beta</a>
+            <a class="buy-btn outline" href="mailto:lfsoftwares.dev@gmail.com?subject=TokenLedger%20Pro%20Waitlist" data-i18n="btn_waitlist">Join Pro Waitlist</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. DocSieve Async -->
+      <article class="bento-card span-6 reveal">
+        <div>
+          <span class="pill">Self-Hosted B2B · FastAPI + SQLite WAL + Ollama</span>
+          <h3>DocSieve Async</h3>
+          <p class="card-desc" data-i18n="ds_desc">GDPR-ready asynchronous document triage, structured JSON extraction &amp; PII redaction gateway with HMAC-SHA256 webhooks and sequential 8 GB VRAM GPU locking.</p>
+
+          <div class="svg-frame" aria-hidden="true">
+            <svg viewBox="0 0 460 156" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="6" y="6" width="448" height="144" rx="14" fill="#10131d" stroke="rgba(255,255,255,0.09)"/>
+              <rect x="20" y="28" width="94" height="54" rx="10" fill="#171b28" stroke="rgba(41,151,255,0.4)"/>
+              <text x="32" y="51" fill="#f5f5f7" font-size="10" font-weight="600" font-family="-apple-system,sans-serif">PDF / Scan</text>
+              <text x="32" y="66" fill="#2997ff" font-size="8.5" font-family="monospace">HMAC-SHA256</text>
+              <path d="M114 55 H134" stroke="#86868b" stroke-width="2"/>
+              <rect x="134" y="28" width="98" height="54" rx="10" fill="#171b28" stroke="rgba(255,255,255,0.16)"/>
+              <text x="146" y="51" fill="#f5f5f7" font-size="10" font-weight="600" font-family="-apple-system,sans-serif">SQLite WAL</text>
+              <text x="146" y="66" fill="#86868b" font-size="8.5" font-family="monospace">Thermal Gate</text>
+              <path d="M232 55 H252" stroke="#86868b" stroke-width="2"/>
+              <rect x="252" y="28" width="96" height="54" rx="10" fill="rgba(94,92,230,0.16)" stroke="rgba(94,92,230,0.45)"/>
+              <text x="263" y="51" fill="#f5f5f7" font-size="10" font-weight="600" font-family="-apple-system,sans-serif">GPU Lock</text>
+              <text x="263" y="66" fill="#d2d2d7" font-size="8.5" font-family="monospace">Gemma4 -&gt; Qwen</text>
+              <path d="M348 55 H368" stroke="#30d158" stroke-width="2"/>
+              <rect x="368" y="28" width="72" height="54" rx="10" fill="rgba(48,209,88,0.14)" stroke="rgba(48,209,88,0.45)"/>
+              <text x="380" y="51" fill="#30d158" font-size="10" font-weight="700" font-family="-apple-system,sans-serif">JSON</text>
+              <text x="380" y="66" fill="#d2d2d7" font-size="8.5" font-family="monospace">PII Clean</text>
+              <rect x="20" y="98" width="420" height="36" rx="9" fill="#171b28" stroke="rgba(255,255,255,0.06)"/>
+              <text x="32" y="120" fill="#30d158" font-size="9.5" font-family="monospace">✓ P.IVA &amp; IBAN checksum verified · Zero-retention staging purge</text>
+            </svg>
+          </div>
+
+          <div class="steps">
+            <div class="step-item">
+              <span class="step-num">01</span>
+              <div>
+                <div class="step-title" data-i18n="ds_s1_t">Ingest via Signed Webhook</div>
+                <div class="step-body" data-i18n="ds_s1_b">FastAPI verifies HMAC-SHA256 signatures and queues invoices or NDAs into atomic SQLite WAL.</div>
+              </div>
+            </div>
+            <div class="step-item">
+              <span class="step-num">02</span>
+              <div>
+                <div class="step-title" data-i18n="ds_s2_t">Serialize Local Vision &amp; Extraction</div>
+                <div class="step-body" data-i18n="ds_s2_b">Pre-flight thermal checks gate Gemma 4 OCR and Qwen 3.5 JSON extraction safely on 8 GB VRAM.</div>
+              </div>
+            </div>
+            <div class="step-item">
+              <span class="step-num">03</span>
+              <div>
+                <div class="step-title" data-i18n="ds_s3_t">Validate &amp; Purge Staging Files</div>
+                <div class="step-body" data-i18n="ds_s3_b">Outputs Pydantic-checked JSON with IBAN/P.IVA checksums and PII redaction—zero cloud retention.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tier-row">
+          <div class="tier-actions">
+            <a class="buy-btn" href="mailto:lfsoftwares.dev@gmail.com?subject=DocSieve%20Async%20Beta%20Access" data-i18n="btn_beta">Request Free Beta</a>
+            <a class="buy-btn outline" href="mailto:lfsoftwares.dev@gmail.com?subject=DocSieve%20Async%20Pro%20Waitlist" data-i18n="btn_waitlist">Join Pro Waitlist</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5. OpsFlow MCP & n8n Kit -->
+      <article class="bento-card span-6 reveal">
+        <div>
+          <span class="pill">n8n Workflows + Zero-Dep Python MCP</span>
+          <h3>OpsFlow MCP &amp; n8n Kit</h3>
+          <p class="card-desc" data-i18n="of_desc">3 documented production n8n workflows (Email/PDF Triage, Local RAG, 15-min Cluster Watchdog) paired with a zero-dependency Python stdio MCP server.</p>
+
+          <div class="svg-frame" aria-hidden="true">
+            <svg viewBox="0 0 460 156" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="6" y="6" width="448" height="144" rx="14" fill="#10131d" stroke="rgba(255,255,255,0.09)"/>
+              <rect x="20" y="24" width="122" height="38" rx="10" fill="rgba(41,151,255,0.14)" stroke="rgba(41,151,255,0.4)"/>
+              <text x="32" y="47" fill="#f5f5f7" font-size="9.5" font-weight="600" font-family="-apple-system,sans-serif">01. Email Triage</text>
+              <path d="M142 43 H168" stroke="#2997ff" stroke-width="2"/>
+              <rect x="168" y="24" width="124" height="38" rx="10" fill="rgba(94,92,230,0.16)" stroke="rgba(94,92,230,0.45)"/>
+              <text x="180" y="47" fill="#f5f5f7" font-size="9.5" font-weight="600" font-family="-apple-system,sans-serif">02. Local RAG</text>
+              <path d="M292 43 H318" stroke="#5e5ce6" stroke-width="2"/>
+              <rect x="318" y="24" width="122" height="38" rx="10" fill="rgba(48,209,88,0.14)" stroke="rgba(48,209,88,0.45)"/>
+              <text x="330" y="47" fill="#f5f5f7" font-size="9.5" font-weight="600" font-family="-apple-system,sans-serif">03. Restic Guard</text>
+              <rect x="20" y="76" width="420" height="58" rx="10" fill="#171b28" stroke="rgba(255,255,255,0.08)"/>
+              <text x="34" y="96" fill="#2997ff" font-size="9.5" font-family="monospace">$ python3 opsflow_mcp.py (Python 3.9+ stdlib only)</text>
+              <text x="34" y="114" fill="#d2d2d7" font-size="9" font-family="monospace">tools: list_workflows · validate_workflow · rag_search_docs · check_cluster_health</text>
+            </svg>
+          </div>
+
+          <div class="steps">
+            <div class="step-item">
+              <span class="step-num">01</span>
+              <div>
+                <div class="step-title" data-i18n="of_s1_t">Import Documented n8n Flows</div>
+                <div class="step-body" data-i18n="of_s1_b">Drop the 3 JSON templates into self-hosted n8n with built-in Sticky Note setup guides.</div>
+              </div>
+            </div>
+            <div class="step-item">
+              <span class="step-num">02</span>
+              <div>
+                <div class="step-title" data-i18n="of_s2_t">Plug Into Claude or Cursor via MCP</div>
+                <div class="step-body" data-i18n="of_s2_b">Run opsflow_mcp.py with zero pip installs to expose local RAG search and workflow validation.</div>
+              </div>
+            </div>
+            <div class="step-item">
+              <span class="step-num">03</span>
+              <div>
+                <div class="step-title" data-i18n="of_s3_t">Automate Triage &amp; Backups</div>
+                <div class="step-body" data-i18n="of_s3_b">Classify emails via local Ollama and gate encrypted restic backups on real GPU health checks.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tier-row">
+          <div class="tier-actions">
+            <a class="buy-btn" href="mailto:lfsoftwares.dev@gmail.com?subject=OpsFlow%20Kit%20Beta%20Access" data-i18n="btn_beta">Request Free Beta</a>
+            <a class="buy-btn outline" href="mailto:lfsoftwares.dev@gmail.com?subject=OpsFlow%20Kit%20Pro%20Waitlist" data-i18n="btn_waitlist">Join Pro Waitlist</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 6. TableSnap -->
+      <article class="bento-card span-6 reveal">
+        <div>
+          <span class="pill">macOS 14+ · Swift 6 + Apple Vision OCR</span>
+          <h3>TableSnap</h3>
+          <p class="card-desc" data-i18n="ts_desc">Native Menu Bar OCR table reconstructor. Capture any messy table on screen, rebuild sparse columns into a 2D grid, and copy as CSV, TSV, Markdown, or JSON.</p>
+
+          <div class="svg-frame" aria-hidden="true">
+            <svg viewBox="0 0 460 156" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="6" y="6" width="448" height="144" rx="14" fill="#10131d" stroke="rgba(255,255,255,0.09)"/>
+              <rect x="20" y="24" width="166" height="108" rx="10" fill="#171b28" stroke="#2997ff" stroke-dasharray="4 3"/>
+              <text x="32" y="44" fill="#2997ff" font-size="9" font-weight="600" font-family="monospace">APPLE VISION OCR</text>
+              <rect x="32" y="56" width="56" height="10" rx="3" fill="rgba(255,255,255,0.18)"/>
+              <rect x="104" y="56" width="64" height="10" rx="3" fill="rgba(255,255,255,0.12)"/>
+              <rect x="32" y="76" width="44" height="10" rx="3" fill="rgba(255,255,255,0.12)"/>
+              <rect x="104" y="76" width="52" height="10" rx="3" fill="rgba(255,255,255,0.18)"/>
+              <rect x="32" y="96" width="62" height="10" rx="3" fill="rgba(255,255,255,0.15)"/>
+              <path d="M196 78 H228" stroke="#30d158" stroke-width="2.5" stroke-linecap="round"/>
+              <rect x="238" y="24" width="202" height="108" rx="10" fill="#141925" stroke="rgba(48,209,88,0.4)"/>
+              <text x="252" y="44" fill="#30d158" font-size="9" font-weight="600" font-family="monospace">2D GRID RECONSTRUCTED</text>
+              <line x1="252" y1="54" x2="426" y2="54" stroke="rgba(255,255,255,0.12)"/>
+              <line x1="252" y1="74" x2="426" y2="74" stroke="rgba(255,255,255,0.08)"/>
+              <line x1="252" y1="94" x2="426" y2="94" stroke="rgba(255,255,255,0.08)"/>
+              <line x1="336" y1="54" x2="336" y2="108" stroke="rgba(255,255,255,0.12)"/>
+              <text x="252" y="122" fill="#d2d2d7" font-size="9" font-family="monospace">TSV · CSV · Markdown · JSON · n8n</text>
+            </svg>
+          </div>
+
+          <div class="steps">
+            <div class="step-item">
+              <span class="step-num">01</span>
+              <div>
+                <div class="step-title" data-i18n="ts_s1_t">Snap Any On-Screen Table</div>
+                <div class="step-body" data-i18n="ts_s1_b">Select a PDF, web dashboard, or image region—Apple Vision OCR runs 100% offline on-device.</div>
+              </div>
+            </div>
+            <div class="step-item">
+              <span class="step-num">02</span>
+              <div>
+                <div class="step-title" data-i18n="ts_s2_t">Reconstruct Sparse Columns</div>
+                <div class="step-body" data-i18n="ts_s2_b">Spatial Y-row &amp; X-column clustering aligns missing cells and multi-column gaps accurately.</div>
+              </div>
+            </div>
+            <div class="step-item">
+              <span class="step-num">03</span>
+              <div>
+                <div class="step-title" data-i18n="ts_s3_t">Paste or Push to n8n</div>
+                <div class="step-body" data-i18n="ts_s3_b">Copy RFC-4180 CSV, TSV, Markdown, or JSON to clipboard—or forward directly to an n8n webhook.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tier-row">
+          <div class="tier-actions">
+            <a class="buy-btn" href="mailto:lfsoftwares.dev@gmail.com?subject=TableSnap%20Free%20Beta" data-i18n="btn_beta">Request Free Beta</a>
+            <a class="buy-btn outline" href="mailto:lfsoftwares.dev@gmail.com?subject=TableSnap%20Pro%20Waitlist" data-i18n="btn_waitlist">Join Pro Waitlist</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 7. RuleGuard -->
+      <article class="bento-card span-12 reveal">
+        <div class="split-12">
+          <div>
+            <span class="pill">Zero-Dep Python 3.9+ CLI · CI-Ready</span>
+            <h3>RuleGuard</h3>
+            <p class="card-desc" data-i18n="rg_desc">Security &amp; AI hygiene scanner for modern repos. Audits .cursorrules, AGENTS.md, CLAUDE.md, mcp_config.json, and .env files before leaks or token bloat hit production.</p>
+
+            <div class="steps">
+              <div class="step-item">
+                <span class="step-num">01</span>
+                <div>
+                  <div class="step-title" data-i18n="rg_s1_t">Scan Rules, MCPs &amp; Env Files</div>
+                  <div class="step-body" data-i18n="rg_s1_b">Run python3 ruleguard.py . with zero pip dependencies across any local codebase or CI pipeline.</div>
+                </div>
+              </div>
+              <div class="step-item">
+                <span class="step-num">02</span>
+                <div>
+                  <div class="step-title" data-i18n="rg_s2_t">Catch Leaks &amp; Contradictions</div>
+                  <div class="step-body" data-i18n="rg_s2_b">Flags exposed API keys (SEC001–008), unsafe MCP bypasses (MCP000–005), token bloat, and conflicting rules.</div>
+                </div>
+              </div>
+              <div class="step-item">
+                <span class="step-num">03</span>
+                <div>
+                  <div class="step-title" data-i18n="rg_s3_t">Enforce Clean Context Budgets</div>
+                  <div class="step-body" data-i18n="rg_s3_b">Export redacted Markdown or JSON reports with --strict CI exit codes to keep AI agents fast and safe.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="svg-frame" style="margin-bottom: 0;" aria-hidden="true">
+              <svg viewBox="0 0 460 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="6" y="6" width="448" height="208" rx="14" fill="#10131d" stroke="rgba(255,255,255,0.09)"/>
+                <circle cx="24" cy="24" r="4" fill="#ff5f56"/>
+                <circle cx="38" cy="24" r="4" fill="#ffbd2e"/>
+                <circle cx="52" cy="24" r="4" fill="#27c93f"/>
+                <text x="70" y="27" fill="#86868b" font-size="9.5" font-family="monospace">ruleguard.py . --format json --strict</text>
+                <rect x="20" y="44" width="420" height="32" rx="8" fill="rgba(255,95,86,0.12)" stroke="rgba(255,95,86,0.35)"/>
+                <text x="32" y="64" fill="#ff7b72" font-size="9.5" font-weight="600" font-family="monospace">CRITICAL [SEC002] .env:14 — Redacted API token sk-ant-***</text>
+                <rect x="20" y="84" width="420" height="32" rx="8" fill="rgba(255,159,10,0.12)" stroke="rgba(255,159,10,0.35)"/>
+                <text x="32" y="104" fill="#ff9f0a" font-size="9.5" font-weight="600" font-family="monospace">HIGH     [MCP002] mcp_config.json — --dangerously-skip-permissions</text>
+                <rect x="20" y="124" width="420" height="32" rx="8" fill="rgba(41,151,255,0.12)" stroke="rgba(41,151,255,0.35)"/>
+                <text x="32" y="144" fill="#2997ff" font-size="9.5" font-weight="600" font-family="monospace">HYGIENE  [CONF_01] CLAUDE.md vs .cursorrules — conflicting tabs/spaces</text>
+                <rect x="20" y="166" width="420" height="32" rx="8" fill="rgba(48,209,88,0.1)" stroke="rgba(48,209,88,0.3)"/>
+                <text x="32" y="186" fill="#30d158" font-size="9.5" font-weight="600" font-family="monospace">✓ Report written (ruleguard-report.md) · Exit code 1 on findings</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="tier-row" style="margin-top: 20px;">
+          <span style="color: var(--muted); font-size: 0.9rem;" data-i18n="rg_price">Open-Core Public Beta · Zero External Dependencies</span>
+          <div class="tier-actions">
+            <a class="buy-btn" href="mailto:lfsoftwares.dev@gmail.com?subject=RuleGuard%20Beta%20Access" data-i18n="btn_beta">Request Free Beta</a>
+            <a class="buy-btn outline" href="mailto:lfsoftwares.dev@gmail.com?subject=RuleGuard%20Pro%20Waitlist" data-i18n="btn_waitlist">Join Pro Waitlist</a>
           </div>
         </div>
       </article>
@@ -544,16 +954,16 @@
 
     <section id="support" class="trust-grid reveal">
       <div class="trust-item">
-        <h4 data-i18n="tr1_t">Instant Digital Delivery</h4>
-        <p data-i18n="tr1_d">Receive your Universal macOS .dmg/.zip and perpetual offline license key immediately after Stripe checkout.</p>
+        <h4 data-i18n="tr1_t">Direct Beta &amp; Waitlist</h4>
+        <p data-i18n="tr1_d">Request free beta .dmg builds or Python/Docker kits directly via email while Pro licensing is in pre-launch waitlist mode.</p>
       </div>
       <div class="trust-item">
-        <h4 data-i18n="tr2_t">14-Day Refund Guarantee</h4>
-        <p data-i18n="tr2_d">If a product does not work as documented on a supported macOS 14+ Mac and we cannot fix it, we refund 100% within 14 days.</p>
+        <h4 data-i18n="tr2_t">100% Local-First Privacy</h4>
+        <p data-i18n="tr2_d">Zero telemetry beacons, zero cloud lock-in, and zero recurring subscriptions. Your data stays strictly on your hardware.</p>
       </div>
       <div class="trust-item">
-        <h4 data-i18n="tr3_t">Direct Support</h4>
-        <p><span data-i18n="tr3_d">Email support:</span> <a href="mailto:lfsoftwares.dev@gmail.com" style="color:var(--accent)">lfsoftwares.dev@gmail.com</a> · <a href="https://github.com/fornolorenzo01-dev" style="color:var(--accent)">GitHub</a></p>
+        <h4 data-i18n="tr3_t">Direct Engineering Support</h4>
+        <p><span data-i18n="tr3_d">Email support:</span> <a href="mailto:lfsoftwares.dev@gmail.com" style="color:var(--accent)">lfsoftwares.dev@gmail.com</a></p>
       </div>
     </section>
   </main>
@@ -579,12 +989,12 @@
       <button class="ai-close" id="aiClose" type="button" aria-label="Close">&times;</button>
     </div>
     <div class="ai-log" id="aiLog">
-      <div class="ai-msg bot">Ciao! Hi! Ask me anything about MacMonitor 2.0, CryoIDE v2.0.0, TokenLedger, pricing, or macOS compatibility.</div>
+      <div class="ai-msg bot">Ciao! Hi! Ask me anything about our 7 tools (MacMonitor 2.0, CryoIDE v2.0.0, TokenLedger, DocSieve Async, OpsFlow Kit, TableSnap, RuleGuard) or beta access.</div>
     </div>
     <div class="ai-chips">
       <button class="ai-chip" type="button" data-q="Which macOS versions are supported?">macOS support</button>
-      <button class="ai-chip" type="button" data-q="How does CryoIDE work offline?">CryoIDE offline</button>
-      <button class="ai-chip" type="button" data-q="How do refunds and waitlist work?">Waitlist &amp; Refunds</button>
+      <button class="ai-chip" type="button" data-q="How do DocSieve Async and OpsFlow work?">DocSieve &amp; OpsFlow</button>
+      <button class="ai-chip" type="button" data-q="What do TableSnap and RuleGuard do?">TableSnap &amp; RuleGuard</button>
     </div>
     <form class="ai-form" id="aiForm">
       <input type="text" id="aiInput" placeholder="Ask a question..." autocomplete="off" required />
@@ -606,7 +1016,7 @@
     // Scroll reveal
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add('in'); });
-    }, { threshold: 0.12 });
+    }, { threshold: 0.1 });
     document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 
     // Bilingual IT / EN toggle
@@ -617,29 +1027,70 @@
         nav_terms: 'Termini & Rimborsi',
         hero_badge: 'macOS Nativo · IA Locale · Zero Abbonamenti',
         hero_title: 'Software progettati per correre al massimo. Senza cloud.',
-        hero_sub: 'LF Softwares sviluppa utility native in Swift 6 e strumenti IA locali air-gapped per Mac Apple Silicon e Intel. Acquisto una tantum, zero abbonamenti, dati sempre sul tuo Mac.',
-        cta_explore: 'Scopri i Prodotti',
-        sec_title: 'Tre strumenti. Una sola filosofia local-first.',
-        sec_sub: 'Consegna digitale immediata, licenze perpetue e nessun vincolo cloud.',
+        hero_sub: 'LF Softwares sviluppa utility native in Swift 6, strumenti IA locali air-gapped e kit di automazione senza dipendenze. Telemetria, documenti e codice restano sempre sul tuo Mac.',
+        cta_explore: 'Scopri i 7 Prodotti',
+        cta_beta: 'Richiedi Beta Gratuita',
+        sec_title: 'Sette strumenti. Una sola filosofia local-first.',
+        sec_sub: 'Costruiti in Swift 6 e Python standard library. Richiedi le build beta gratuite o entra nella waitlist Pro senza vincoli cloud.',
+        btn_beta: 'Richiedi Beta Gratuita',
+        btn_waitlist: 'Entra in Waitlist Pro',
         mm_desc: 'Monitor di sistema nativo SwiftUI Liquid Glass in barra dei menu e widget desktop. Controlla core CPU P/E, GPU Metal, pressione RAM, temperature reali e carichi IA locali.',
-        mm_f1: 'Zero Electron — 100% Swift 6 nativo',
-        mm_f2: 'Storico picchi termici 24h & Smart Cleaner',
-        mm_f3: 'Prova Pro 7 giorni + modalità gratuita Menu Bar',
+        mm_s1_t: 'Installa nella Menu Bar',
+        mm_s1_b: 'Trascina il .dmg Universal in Applicazioni — zero Electron, zero daemon invasivi.',
+        mm_s2_t: 'Leggi la Telemetria SoC Reale',
+        mm_s2_b: 'Monitora core P/E, GPU Metal, usura SSD e picchi termici delle ultime 24h direttamente da IOKit.',
+        mm_s3_t: 'Libera RAM & Disco in Sicurezza',
+        mm_s3_b: 'Usa Smart Cleaner per le cache di Xcode ed evita il thermal throttling durante i carichi IA.',
+        mm_waitlist: 'Waitlist Pro (€9 / €15)',
         ci_desc: 'IDE IA locale thermal-aware con LiteRT-LM (Gemma 4 su Metal), Mixture of Agents a 3 persona (MoA), WireGuard X25519 Mesh e PWA WebGPU per iPhone/iPad.',
-        ci_f1: 'Thermal Guard live & scaricamento GPU dopo 90s idle',
-        ci_f2: 'Sicurezza Zero-Trust Localhost & sandbox workspace',
-        ci_f3: 'Chiavi di licenza offline Ed25519 (100% air-gapped)',
+        ci_s1_t: 'Apri Repo Locali Air-Gapped',
+        ci_s1_b: 'Carica Gemma 4 su Apple Metal con autenticazione Zero-Trust Localhost e sandbox workspace.',
+        ci_s2_t: 'Sintesi MoA a 3 Persona',
+        ci_s2_b: 'Architect, Coder e Reviewer lavorano in locale mentre Thermal Guard scarica la GPU dopo 90s idle.',
+        ci_s3_t: 'Programma Ovunque via Mesh',
+        ci_s3_b: 'Collegati da iPhone/iPad WebGPU PWA su WireGuard X25519 con zero costi API cloud.',
+        ci_waitlist: 'Waitlist Pro (€29 / €79)',
         tl_desc: 'App Menu Bar macOS e server MCP stdio per tracciare consumo token, cache hit, spesa API cloud e risparmio con Ollama locale in un database SQLite privato.',
-        tl_f1: 'Monitoraggio read-only dei log Claude Code & Ollama',
-        tl_f2: 'Avvisi BudgetGuard contro loop agentici anomali',
-        tl_f3: 'Export CSV & JSON con un clic per note spese',
-        tl_price: 'Public Beta Gratuita · Validazione Open-Core',
-        tl_cta: 'Segui il rilascio su GitHub',
-        tr1_t: 'Consegna Digitale Immediata',
-        tr1_d: 'Ricevi subito il pacchetto Universal .dmg/.zip e la chiave di licenza perpetua dopo il checkout Stripe.',
-        tr2_t: 'Garanzia Rimborso 14 Giorni',
-        tr2_d: 'Se un software non funziona come documentato su macOS 14+ supportato e non riusciamo a risolvere, rimborso al 100%.',
-        tr3_t: 'Assistenza Diretta',
+        tl_s1_t: 'Collega Log Watcher Read-Only',
+        tl_s1_b: 'Indicizza automaticamente sessioni Claude Code e Ollama senza proxy né intercettazione di segreti.',
+        tl_s2_t: 'Attiva Avvisi BudgetGuard',
+        tl_s2_b: 'Intercetta loop agentici anomali e cache miss in tempo reale dalla Menu Bar o via MCP.',
+        tl_s3_t: 'Esporta Report Spese Puliti',
+        tl_s3_b: 'Genera export CSV & JSON con un clic confrontando spesa cloud e risparmio locale.',
+        ds_desc: 'Gateway self-hosted GDPR-ready per triage documentale asincrono, estrazione JSON strutturata e redazione PII con webhook HMAC-SHA256 e lock sequenziale su GPU 8 GB.',
+        ds_s1_t: 'Ricevi Documenti via Webhook Firmato',
+        ds_s1_b: 'FastAPI verifica la firma HMAC-SHA256 e accoda fatture o NDA in SQLite WAL atomico.',
+        ds_s2_t: 'Serializza OCR & Estrazione Locale',
+        ds_s2_b: 'Controlli termici pre-flight gestiscono Gemma 4 OCR e Qwen 3.5 JSON senza saturare 8 GB VRAM.',
+        ds_s3_t: 'Valida ed Elimina File Temporanei',
+        ds_s3_b: 'Restituisce JSON validato con checksum P.IVA/IBAN e redazione PII — zero ritenzione su disco.',
+        of_desc: '3 workflow n8n documentati (Triage Email/PDF, RAG Locale, Watchdog Cluster 15-min) abbinati a un server MCP Python stdio a zero dipendenze.',
+        of_s1_t: 'Importa i Flussi n8n Documentati',
+        of_s1_b: 'Carica i 3 template JSON in n8n self-hosted con guide Sticky Note già integrate.',
+        of_s2_t: 'Collega a Claude o Cursor via MCP',
+        of_s2_b: 'Esegui opsflow_mcp.py senza pip install per esporre ricerca RAG locale e validazione flussi.',
+        of_s3_t: 'Automatizza Triage & Backup',
+        of_s3_b: 'Classifica email con Ollama locale e avvia snapshot restic cifrati solo a GPU in salute.',
+        ts_desc: 'Ricostruttore tabelle OCR nativo nella Menu Bar. Cattura qualsiasi tabella sullo schermo, ricostruisci colonne sparse in griglia 2D e copia in CSV, TSV, Markdown o JSON.',
+        ts_s1_t: 'Cattura Qualsiasi Tabella',
+        ts_s1_b: 'Seleziona PDF, dashboard o immagini: Apple Vision OCR gira al 100% offline sul Mac.',
+        ts_s2_t: 'Ricostruisci Colonne Sparse',
+        ts_s2_b: 'Il clustering spaziale X/Y riallinea celle mancanti e colonne disallineate con precisione.',
+        ts_s3_t: 'Incolla o Invia a n8n',
+        ts_s3_b: 'Copia CSV RFC-4180, TSV, Markdown o JSON negli appunti, oppure invia a un webhook n8n.',
+        rg_desc: 'Scanner di sicurezza e igiene AI per repository moderni. Analizza .cursorrules, AGENTS.md, CLAUDE.md, mcp_config.json e .env prima che leak o bloat finiscano in produzione.',
+        rg_s1_t: 'Scansiona Regole, MCP & .env',
+        rg_s1_b: 'Lancia python3 ruleguard.py . senza dipendenze esterne su qualsiasi repo o pipeline CI.',
+        rg_s2_t: 'Intercetta Leak & Contraddizioni',
+        rg_s2_b: 'Segnala API key esposte (SEC001–008), flag MCP rischiosi (MCP000–005), token bloat e conflitti.',
+        rg_s3_t: 'Mantieni il Contesto Pulito',
+        rg_s3_b: 'Esporta report Markdown/JSON redatti con exit code --strict per proteggere i tuoi agenti AI.',
+        rg_price: 'Public Beta Open-Core · Zero Dipendenze Esterne',
+        tr1_t: 'Beta Diretta & Waitlist',
+        tr1_d: 'Richiedi le build .dmg beta gratuite o i kit Python/Docker via email mentre le licenze Pro sono in waitlist.',
+        tr2_t: 'Privacy 100% Local-First',
+        tr2_d: 'Zero telemetria nascosta, zero vincoli cloud e zero abbonamenti. I tuoi dati restano sempre sul tuo hardware.',
+        tr3_t: 'Supporto Tecnico Diretto',
         tr3_d: 'Supporto via email:'
       }
     };
@@ -657,7 +1108,7 @@
       });
     });
 
-    // LF AI Assistant (connects to local/tunneled MultipointNet Ollama /support if available, else instant built-in engine)
+    // LF AI Assistant
     const aiFab = document.getElementById('aiFab');
     const aiDrawer = document.getElementById('aiDrawer');
     const aiClose = document.getElementById('aiClose');
@@ -681,21 +1132,27 @@
     function builtInReply(q) {
       const s = q.toLowerCase();
       if (s.includes('macmonitor') || s.includes('cpu') || s.includes('temp')) {
-        return 'MacMonitor 2.0 is a native Swift 6 Universal Binary for macOS 14+ (Apple Silicon & Intel). Free Menu Bar mode + 7-day Pro trial; Solo €9 (1 Mac), Power Trio €15 (3 Macs).';
+        return 'MacMonitor 2.0 is a native Swift 6 Universal Binary for macOS 14+ (Apple Silicon & Intel). Free Beta available via email; Pro waitlist €9 (Solo) / €15 (Power Trio).';
       }
       if (s.includes('cryo') || s.includes('ide') || s.includes('offline') || s.includes('gemma')) {
-        return 'CryoIDE v2.0.0 runs Gemma 4 natively on Apple Metal GPU with Thermal Guard, 3-Persona MoA, and WireGuard Mesh. Community Open-Core is free; Pro €29 / Team €79.';
+        return 'CryoIDE v2.0.0 runs Gemma 4 natively on Apple Metal GPU with Thermal Guard, 3-Persona MoA, and WireGuard X25519 Mesh. Free Beta open; Pro waitlist €29 / €79.';
       }
       if (s.includes('token') || s.includes('ledger') || s.includes('cost')) {
-        return 'TokenLedger tracks Claude Code, API, and local Ollama token usage/savings in a private local SQLite DB with CSV/JSON export and MCP support. Currently Free Public Beta.';
+        return 'TokenLedger tracks Claude Code & local Ollama token usage/savings in a private SQLite ledger with BudgetGuard alerts, MCP server, and CSV/JSON export.';
       }
-      if (s.includes('refund') || s.includes('rimborso') || s.includes('waitlist') || s.includes('buy') || s.includes('acquist')) {
-        return 'Pro licenses are currently in Waitlist mode (email lfsoftwares.dev@gmail.com). Paid licenses include a 14-day technical refund guarantee.';
+      if (s.includes('docsieve') || s.includes('opsflow') || s.includes('n8n')) {
+        return 'DocSieve Async is a self-hosted FastAPI + SQLite WAL + Ollama pipeline for GDPR document extraction & PII redaction. OpsFlow Kit bundles 3 n8n workflows + a zero-dep Python stdio MCP server.';
+      }
+      if (s.includes('tablesnap') || s.includes('ruleguard') || s.includes('ocr') || s.includes('scan')) {
+        return 'TableSnap uses Apple Vision OCR on macOS 14+ to turn screen tables into CSV/TSV/Markdown/JSON. RuleGuard is a zero-dep Python CLI that audits repos for secret leaks, risky MCP configs, and rule bloat.';
+      }
+      if (s.includes('waitlist') || s.includes('beta') || s.includes('buy') || s.includes('price')) {
+        return 'All 7 products offer Free Beta access and Pro Waitlist registration via email at lfsoftwares.dev@gmail.com.';
       }
       if (s.includes('macos') || s.includes('support') || s.includes('compat')) {
-        return 'All LF Softwares macOS apps support macOS 14+ (Sonoma/Sequoia) on Apple Silicon (M1–M4) & Intel. Need direct help? Email lfsoftwares.dev@gmail.com.';
+        return 'MacMonitor 2.0, CryoIDE v2.0.0, TokenLedger, and TableSnap support macOS 14+ (Apple Silicon & Intel). DocSieve, OpsFlow, and RuleGuard run cross-platform on Python/Docker. Email lfsoftwares.dev@gmail.com for beta builds.';
       }
-      return 'Thanks for asking! LF Softwares builds MacMonitor 2.0, CryoIDE v2.0.0, and TokenLedger (100% local-first for macOS 14+). For specific questions or Pro Waitlist access, write to lfsoftwares.dev@gmail.com.';
+      return 'Thanks for asking! LF Softwares builds 7 local-first tools: MacMonitor 2.0, CryoIDE v2.0.0, TokenLedger, DocSieve Async, OpsFlow Kit, TableSnap, and RuleGuard. Write to lfsoftwares.dev@gmail.com for free beta access.';
     }
 
     async function handleQuestion(q) {
