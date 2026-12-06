@@ -321,6 +321,102 @@
     }
     footer a { color: var(--muted); text-decoration: none; margin-left: 18px; }
     footer a:hover { color: var(--text); }
+
+    /* Floating LF AI Assistant Widget */
+    .ai-fab {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 200;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), var(--indigo));
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 14px 36px rgba(41, 151, 255, 0.35);
+      cursor: pointer;
+    }
+    .ai-drawer {
+      position: fixed;
+      right: 22px;
+      bottom: 78px;
+      width: min(380px, calc(100vw - 32px));
+      max-height: 520px;
+      z-index: 200;
+      display: none;
+      flex-direction: column;
+      background: rgba(16, 18, 26, 0.94);
+      backdrop-filter: saturate(180%) blur(24px);
+      -webkit-backdrop-filter: saturate(180%) blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 22px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.75);
+      overflow: hidden;
+    }
+    .ai-drawer.open { display: flex; }
+    .ai-head {
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .ai-head strong { font-size: 0.95rem; }
+    .ai-sub { font-size: 0.75rem; color: var(--mint); }
+    .ai-close { background: none; border: none; color: var(--muted); font-size: 1.2rem; cursor: pointer; }
+    .ai-log {
+      flex: 1;
+      padding: 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.88rem;
+    }
+    .ai-msg { padding: 10px 13px; border-radius: 14px; max-width: 88%; line-height: 1.45; }
+    .ai-msg.bot { background: rgba(255, 255, 255, 0.07); color: var(--text); align-self: flex-start; }
+    .ai-msg.user { background: var(--accent); color: #fff; align-self: flex-end; }
+    .ai-chips { display: flex; gap: 6px; flex-wrap: wrap; padding: 0 14px 10px; }
+    .ai-chip {
+      font-size: 0.74rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #d2d2d7;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      cursor: pointer;
+    }
+    .ai-form {
+      display: flex;
+      gap: 8px;
+      padding: 10px 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .ai-form input {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      padding: 8px 14px;
+      color: var(--text);
+      font-size: 0.86rem;
+      outline: none;
+    }
+    .ai-form button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 600;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
@@ -470,6 +566,32 @@
     </div>
   </footer>
 
+  <!-- LF Softwares AI Assistant Widget -->
+  <button class="ai-fab" id="aiFab" type="button" aria-label="Open LF AI Assistant">
+    <span>⚡ LF AI Assistant</span>
+  </button>
+  <aside class="ai-drawer" id="aiDrawer" aria-label="LF Softwares AI Assistant">
+    <div class="ai-head">
+      <div>
+        <strong>LF Softwares AI Agent</strong>
+        <div class="ai-sub" id="aiStatus">Local-First Support · Free</div>
+      </div>
+      <button class="ai-close" id="aiClose" type="button" aria-label="Close">&times;</button>
+    </div>
+    <div class="ai-log" id="aiLog">
+      <div class="ai-msg bot">Ciao! Hi! Ask me anything about MacMonitor 2.0, CryoIDE v2.0.0, TokenLedger, pricing, or macOS compatibility.</div>
+    </div>
+    <div class="ai-chips">
+      <button class="ai-chip" type="button" data-q="Which macOS versions are supported?">macOS support</button>
+      <button class="ai-chip" type="button" data-q="How does CryoIDE work offline?">CryoIDE offline</button>
+      <button class="ai-chip" type="button" data-q="How do refunds and waitlist work?">Waitlist &amp; Refunds</button>
+    </div>
+    <form class="ai-form" id="aiForm">
+      <input type="text" id="aiInput" placeholder="Ask a question..." autocomplete="off" required />
+      <button type="submit">Send</button>
+    </form>
+  </aside>
+
   <script>
     // Subtle live telemetry animation
     setInterval(() => {
@@ -533,6 +655,81 @@
         const key = el.dataset.i18n;
         el.textContent = lang === 'it' ? (dict.it[key] || enDefaults[key]) : enDefaults[key];
       });
+    });
+
+    // LF AI Assistant (connects to local/tunneled MultipointNet Ollama /support if available, else instant built-in engine)
+    const aiFab = document.getElementById('aiFab');
+    const aiDrawer = document.getElementById('aiDrawer');
+    const aiClose = document.getElementById('aiClose');
+    const aiLog = document.getElementById('aiLog');
+    const aiForm = document.getElementById('aiForm');
+    const aiInput = document.getElementById('aiInput');
+    const aiStatus = document.getElementById('aiStatus');
+    const customEndpoint = new URLSearchParams(location.search).get('ai_endpoint') || 'http://127.0.0.1:8780/support';
+
+    aiFab.addEventListener('click', () => aiDrawer.classList.toggle('open'));
+    aiClose.addEventListener('click', () => aiDrawer.classList.remove('open'));
+
+    function appendMsg(text, who) {
+      const div = document.createElement('div');
+      div.className = 'ai-msg ' + who;
+      div.textContent = text;
+      aiLog.appendChild(div);
+      aiLog.scrollTop = aiLog.scrollHeight;
+    }
+
+    function builtInReply(q) {
+      const s = q.toLowerCase();
+      if (s.includes('macmonitor') || s.includes('cpu') || s.includes('temp')) {
+        return 'MacMonitor 2.0 is a native Swift 6 Universal Binary for macOS 14+ (Apple Silicon & Intel). Free Menu Bar mode + 7-day Pro trial; Solo €9 (1 Mac), Power Trio €15 (3 Macs).';
+      }
+      if (s.includes('cryo') || s.includes('ide') || s.includes('offline') || s.includes('gemma')) {
+        return 'CryoIDE v2.0.0 runs Gemma 4 natively on Apple Metal GPU with Thermal Guard, 3-Persona MoA, and WireGuard Mesh. Community Open-Core is free; Pro €29 / Team €79.';
+      }
+      if (s.includes('token') || s.includes('ledger') || s.includes('cost')) {
+        return 'TokenLedger tracks Claude Code, API, and local Ollama token usage/savings in a private local SQLite DB with CSV/JSON export and MCP support. Currently Free Public Beta.';
+      }
+      if (s.includes('refund') || s.includes('rimborso') || s.includes('waitlist') || s.includes('buy') || s.includes('acquist')) {
+        return 'Pro licenses are currently in Waitlist mode (email forno.lorenzo01@gmail.com). Paid licenses include a 14-day technical refund guarantee.';
+      }
+      if (s.includes('macos') || s.includes('support') || s.includes('compat')) {
+        return 'All LF Softwares macOS apps support macOS 14+ (Sonoma/Sequoia) on Apple Silicon (M1–M4) & Intel. Need direct help? Email forno.lorenzo01@gmail.com.';
+      }
+      return 'Thanks for asking! LF Softwares builds MacMonitor 2.0, CryoIDE v2.0.0, and TokenLedger (100% local-first for macOS 14+). For specific questions or Pro Waitlist access, write to forno.lorenzo01@gmail.com.';
+    }
+
+    async function handleQuestion(q) {
+      appendMsg(q, 'user');
+      try {
+        const ctrl = new AbortController();
+        const t = setTimeout(() => ctrl.abort(), 2200);
+        const res = await fetch(customEndpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ product: 'LF Softwares', question: q, email: 'web-visitor' }),
+          signal: ctrl.signal
+        });
+        clearTimeout(t);
+        if (res.ok) {
+          const data = await res.json();
+          aiStatus.textContent = 'Connected: ' + (data.engine || 'Local AI');
+          appendMsg(data.answer, 'bot');
+          return;
+        }
+      } catch (_) {}
+      aiStatus.textContent = 'Instant Built-In AI · Free';
+      appendMsg(builtInReply(q), 'bot');
+    }
+
+    document.querySelectorAll('.ai-chip').forEach((btn) => {
+      btn.addEventListener('click', () => handleQuestion(btn.dataset.q));
+    });
+    aiForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const q = aiInput.value.trim();
+      if (!q) return;
+      aiInput.value = '';
+      handleQuestion(q);
     });
   </script>
 </body>
